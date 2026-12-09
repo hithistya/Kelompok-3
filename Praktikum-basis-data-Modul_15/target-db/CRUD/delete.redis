@@ -1,0 +1,12 @@
+MULTI
+DEL laporan:813 hasil_deteksi:813
+ZREM idx:status:Menunggu:laporan 813
+ZREM idx:prioritas:laporan 813
+ZREM idx:lokasi:laporan 813
+HINCRBY stats:status Menunggu -1
+DEL riwayat:1495 riwayat:laporan:813
+EXEC
+
+# Verifikasi sudah terhapus
+EXISTS laporan:813
+ZSCORE idx:prioritas:laporan 813

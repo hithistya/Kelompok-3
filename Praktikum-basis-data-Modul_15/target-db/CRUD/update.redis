@@ -1,0 +1,26 @@
+1. Skenario A: petugas memproses laporan 5 (Menunggu → Diproses). Riwayat ikut tercatat, sehingga tidak ada anomali laporan.status 
+INCR seq:riwayat   # hasil 1496 jika create.redis sudah dijalankan 
+
+MULTI
+HSET laporan:5 status "Diproses"
+ZREM idx:status:Menunggu:laporan 5
+ZADD idx:status:Diproses:laporan 1793864400 5
+HINCRBY stats:status Menunggu -1
+HINCRBY stats:status Diproses 1
+HSET riwayat:1496 id_laporan 5 id_pengguna 4 waktu_perubahan "2026-12-09 09:00:00" status_baru "Diproses" catatan "Laporan diverifikasi petugas"
+RPUSH riwayat:laporan:5 1496
+EXEC
+
+2.Skenario B: laporan 5 selesai, sehingga keluar dari antrean prioritas.
+INCR seq:riwayat   # hasil 1497
+
+MULTI
+HSET laporan:5 status "Selesai"
+ZREM idx:status:Diproses:laporan 5
+ZADD idx:status:Selesai:laporan 1793864400 5
+ZREM idx:prioritas:laporan 5
+HINCRBY stats:status Diproses -1
+HINCRBY stats:status Selesai 1
+HSET riwayat:1497 id_laporan 5 id_pengguna 4 waktu_perubahan "2026-12-09 10:00:00" status_baru "Selesai" catatan "Perbaikan jalan selesai"
+RPUSH riwayat:laporan:5 1497
+EXEC

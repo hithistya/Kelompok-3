@@ -1,0 +1,20 @@
+# Detail satu laporan beserta deteksinya
+HGETALL laporan:1
+HMGET hasil_deteksi:1 jenis_kerusakan tingkat_keyakinan detail_deteksi
+
+# Dashboard: penghitung per status
+HGETALL stats:status
+ZCARD idx:status:Menunggu:laporan
+
+# 5 laporan Menunggu terbaru
+ZRANGE idx:status:Menunggu:laporan 0 4 REV WITHSCORES
+
+# 5 laporan prioritas tertinggi
+ZRANGE idx:prioritas:laporan 0 4 REV WITHSCORES
+
+# Peta: laporan dalam radius 1 km dari Jl. Raya Mojokerto
+GEOSEARCH idx:lokasi:laporan FROMLONLAT 112.44 -7.47 BYRADIUS 1 km ASC WITHDIST
+
+# Riwayat laporan 1, lalu detail riwayat pertama
+LRANGE riwayat:laporan:1 0 -1
+HGETALL riwayat:1

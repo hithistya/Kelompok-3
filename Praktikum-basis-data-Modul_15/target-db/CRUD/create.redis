@@ -1,0 +1,15 @@
+# 1 
+INCR seq:riwayat
+
+MULTI
+HSET laporan:813 id_pengguna 2 tingkat_keparahan "Sedang" foto "jalan_rusak813.jpg" latitude "-7.4800000" longitude "112.4500000" alamat "Jl. Majapahit" waktu_lapor "2026-12-09 08:00:00" status "Menunggu"
+ZADD idx:status:Menunggu:laporan 1796803200 813
+GEOADD idx:lokasi:laporan 112.45 -7.48 813
+HINCRBY stats:status Menunggu 1
+HSET riwayat:1495 id_laporan 813 id_pengguna 2 waktu_perubahan "2026-12-09 08:00:00" status_baru "Menunggu" catatan "Laporan dibuat oleh pelapor"
+RPUSH riwayat:laporan:813 1495
+EXEC
+
+# 2 
+HSET hasil_deteksi:813 id_deteksi 816 jenis_kerusakan "Lubang Jalan" kotak_batas "{\"x\": 100, \"y\": 90, \"width\": 150, \"height\": 120}" tingkat_keyakinan "88.40" detail_deteksi "{\"diameter_cm\": 35, \"kedalaman_cm\": 6}"
+ZADD idx:prioritas:laporan 176.8 813

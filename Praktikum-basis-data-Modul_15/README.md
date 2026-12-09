@@ -17,7 +17,7 @@
 
 ## 👥 Anggota Kelompok
 
-| No | Nama Mahasiswa | NPM | Peran / Kelas |
+| No | Nama Mahasiswa | NPM | Kelas |
 | :---: | :--- | :---: | :---: |
 | 1 | **Izzata Wihanangku** | `264311072` | TRPL · Kelas 1C |
 | 2 | **Mutya Yuwan Ramadhani** | `264311078` | TRPL · Kelas 1C |
